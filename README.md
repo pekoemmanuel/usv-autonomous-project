@@ -194,6 +194,10 @@ ros2 launch usv_control usv_bringup.launch.py fcu_url:=/dev/ttyAMA0:921600
 
 > ⚠️ Ne **jamais** lancer `usv_bringup` en même temps que `sim_gazebo_aquatic` : les deux publient `/mavros/state`.
 
+## 🎥 Présentation Technique (Vidéo)
+
+https://github.com
+
 ## 📸 Aperçus
 
 | Station sol Web (USV GCS) | Mission par waypoints (ArduPilot SITL) |
@@ -383,6 +387,10 @@ ros2 launch usv_control usv_bringup.launch.py fcu_url:=/dev/ttyAMA0:921600
 ```
 
 > ⚠️ **Never** run `usv_bringup` together with `sim_gazebo_aquatic`: both publish `/mavros/state`.
+
+## 🎥 Technical Presentation (Video)
+
+https://github.com
 
 ## 📸 Screenshots
 
