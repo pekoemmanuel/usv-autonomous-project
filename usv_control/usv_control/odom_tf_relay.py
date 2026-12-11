@@ -1,8 +1,10 @@
-import json, os
 #!/usr/bin/env python3
 """Relais /odom -> TF odom->base_link + marqueur RViz (/usv_marker) + tracé (/usv_path)."""
 
+import json
 import math
+import os
+
 import rclpy
 from geometry_msgs.msg import PoseStamped, TransformStamped
 from nav_msgs.msg import Odometry, Path
@@ -19,7 +21,10 @@ class OdomTfRelay(Node):
         super().__init__('odom_tf_relay')
         self.declare_parameter('publish_tf', True)
         self.declare_parameter('publish_marker', True)
+        self.declare_parameter('missions_dir', '~/missions_usv')   # trajectoire parcourue
         self.publish_tf = bool(self.get_parameter('publish_tf').value)
+        self.missions_dir = os.path.expanduser(str(self.get_parameter('missions_dir').value))
+        self._save_failed = False
         self.broadcaster = TransformBroadcaster(self)
         self.marker_pub = self.create_publisher(Marker, '/usv_marker', 10)
         self.path_pub = self.create_publisher(Path, '/usv_path', 10)
@@ -52,9 +57,19 @@ class OdomTfRelay(Node):
             self.path.header.stamp = msg.header.stamp
             self.path.poses.append(ps)
             self.path_pub.publish(self.path)
-            os.makedirs("/home/peko/missions_usv", exist_ok=True)
-            with open("/home/peko/missions_usv/trajectoire_parcourue.json", "w") as f:
+            self._save_track()
+
+    def _save_track(self):
+        """Écrit <missions_dir>/trajectoire_parcourue.json ; une erreur disque ne coupe jamais la TF."""
+        if self._save_failed:
+            return
+        try:
+            os.makedirs(self.missions_dir, exist_ok=True)
+            with open(os.path.join(self.missions_dir, "trajectoire_parcourue.json"), "w") as f:
                 json.dump([{"x": round(pt.pose.position.x, 2), "y": round(pt.pose.position.y, 2)} for pt in self.path.poses], f)
+        except OSError as exc:
+            self._save_failed = True        # on ne réessaie pas à chaque point
+            self.get_logger().warn(f"Trajectoire non sauvegardée ({self.missions_dir}) : {exc}")
 
     def marker_cb(self):
         m = Marker()

@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Pilote automatique simulé (remplace le Pixhawk/MAVROS en simulation Gazebo).
 
@@ -19,6 +18,7 @@ Services        : /mavros/set_mode, /mavros/cmd/arming, /mavros/mission/{push,cl
 
 import json
 import math
+import os
 from datetime import datetime, timezone
 
 import rclpy
@@ -50,7 +50,8 @@ class GazeboFcuBridge(Node):
         super().__init__('gazebo_fcu_bridge')
 
         # ------------------------------------------------------------ paramètres
-        self.declare_parameter('origin_lat', 2.94157)        # Douala
+        self.declare_parameter('missions_dir', '~/missions_usv')   # sauvegarde des missions
+        self.declare_parameter('origin_lat', 2.94157)        # large de Kribi
         self.declare_parameter('origin_lon', 9.90574)
         self.declare_parameter('manual_max_linear', 3.0)    # m/s en GUIDED
         self.declare_parameter('manual_max_angular', 0.8)   # rad/s
@@ -70,6 +71,7 @@ class GazeboFcuBridge(Node):
         self.declare_parameter('initial_mode', 'HOLD')
 
         g = self.get_parameter
+        self.missions_dir = os.path.expanduser(str(g('missions_dir').value))
         self.origin_lat = float(g('origin_lat').value)
         self.origin_lon = float(g('origin_lon').value)
         self.man_lin = float(g('manual_max_linear').value)
@@ -150,14 +152,20 @@ class GazeboFcuBridge(Node):
             'Autopilote simulé prêt (HOLD, désarmé) : /cmd_vel -> GUIDED, waypoints -> AUTO')
 
     def _save_mission_file(self):
-        os.makedirs("/home/peko/missions_usv", exist_ok=True)
+        """Sauvegarde la mission dans <missions_dir>/derniere_mission.json (jamais bloquant)."""
         pts = []
         for i, wp in enumerate(self.waypoints):
             x, y = latlon_to_xy(wp.x_lat, wp.y_long, self.origin_lat, self.origin_lon)
             pts.append({"seq": i, "lat": round(wp.x_lat, 7), "lon": round(wp.y_long, 7), "x": round(x, 2), "y": round(y, 2)})
-        with open("/home/peko/missions_usv/derniere_mission.json", "w") as f:
-            json.dump({"origin": [self.origin_lat, self.origin_lon], "waypoints": pts}, f, indent=2)
-        self.get_logger().info(f"💾 Mission sauvegardée ({len(pts)} points) -> ~/missions_usv/derniere_mission.json")
+        path = os.path.join(self.missions_dir, "derniere_mission.json")
+        try:
+            os.makedirs(self.missions_dir, exist_ok=True)
+            with open(path, "w") as f:
+                json.dump({"origin": [self.origin_lat, self.origin_lon], "waypoints": pts}, f, indent=2)
+        except OSError as exc:      # dossier non inscriptible : la mission continue quand même
+            self.get_logger().warn(f"Mission non sauvegardée ({path}) : {exc}")
+            return
+        self.get_logger().info(f"💾 Mission sauvegardée ({len(pts)} points) -> {path}")
 
     def goal_pose_cb(self, msg):
         lat, lon = xy_to_latlon(msg.pose.position.x, msg.pose.position.y, self.origin_lat, self.origin_lon)

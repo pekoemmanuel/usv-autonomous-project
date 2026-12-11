@@ -8,7 +8,7 @@ Synchronise trois sources de données :
 
 Pour chaque triplet (position + GPS + profondeur) disponible, enregistre une
 ligne dans un fichier CSV horodaté situé dans
-/home/peko/usv-autonomous-project/data/bathymetrie_YYYYMMDD_HHMMSS.csv
+<data_dir>/bathymetrie_YYYYMMDD_HHMMSS.csv   (data_dir = ~/usv_data par défaut)
 
 Publie également un résumé JSON (std_msgs/String) sur /bathymetry/latest
 contenant la profondeur actuelle, les coordonnées GPS et le nombre total de
@@ -27,12 +27,14 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import NavSatFix, Range
 from std_msgs.msg import String
 
-DATA_DIR = '/home/peko/usv-autonomous-project/data'
+DEFAULT_DATA_DIR = '~/usv_data'      # surchargeable : --ros-args -p data_dir:=/mon/dossier
 
 
 class BathymetryMapper(Node):
     def __init__(self):
         super().__init__('bathymetry_mapper')
+        self.declare_parameter('data_dir', DEFAULT_DATA_DIR)
+        self._data_dir = os.path.expanduser(str(self.get_parameter('data_dir').value))
 
         # Dernières valeurs reçues de chaque source
         self._lock = Lock()
@@ -72,10 +74,10 @@ class BathymetryMapper(Node):
 
     def _init_csv(self):
         """Crée le dossier data et initialise le fichier CSV horodaté."""
-        os.makedirs(DATA_DIR, exist_ok=True)
+        os.makedirs(self._data_dir, exist_ok=True)
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         filename = f'bathymetrie_{timestamp}.csv'
-        self._csv_path = os.path.join(DATA_DIR, filename)
+        self._csv_path = os.path.join(self._data_dir, filename)
         self._csv_file = open(self._csv_path, mode='w', newline='')
         self._csv_writer = csv.writer(self._csv_file)
         # En-tête du CSV
