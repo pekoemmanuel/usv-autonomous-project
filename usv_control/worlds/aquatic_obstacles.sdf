@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.6">
+  <world name="aquatic_obstacles">
+    <!-- Plugins systeme obligatoires pour l'affichage GUI Gazebo Harmonic -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+
+    <physics name="default" type="dart">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Gravite -->
+    <gravity>0 0 -9.81</gravity>
+
+    <!-- Lumiere -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Plan d'eau bleue avec collision (friction faible pour glisser) -->
+    <model name="water_plane">
+      <pose>0 0 0 0 0 0</pose>
+      <static>true</static>
+      <link name="link">
+        <visual name="water_visual">
+          <geometry>
+            <plane><size>200 200</size></plane>
+          </geometry>
+          <material>
+            <ambient>0.1 0.3 0.6 0.9</ambient>
+            <diffuse>0.2 0.5 0.8 0.9</diffuse>
+          </material>
+        </visual>
+        <collision name="water_collision">
+          <geometry>
+            <plane><size>200 200</size></plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.01</mu>
+                <mu2>0.01</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Bouee rouge flottante 1 -->
+    <model name="buoy_red_1">
+      <pose>5 3 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="buoy_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.1 0.1 1</ambient>
+            <diffuse>1 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="buoy_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Bouee jaune flottante 2 -->
+    <model name="buoy_yellow_1">
+      <pose>-4 5 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="buoy_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.1 1</ambient>
+            <diffuse>1 1 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="buoy_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Caisse flottante -->
+    <model name="crate_1">
+      <pose>8 -2 0.3 0 0 0.5</pose>
+      <link name="link">
+        <visual name="crate_visual">
+          <geometry>
+            <box>
+              <size>0.6 0.6 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.3 0.1 1</ambient>
+            <diffuse>0.8 0.5 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="crate_collision">
+          <geometry>
+            <box>
+              <size>0.6 0.6 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Bouee rouge flottante 3 -->
+    <model name="buoy_red_2">
+      <pose>-8 2 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="buoy_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.1 0.1 1</ambient>
+            <diffuse>1 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="buoy_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Bateau USV integre directement dans le world -->
+    <model name="usv_boat">
+      <pose>0 0 0.15 0 0 1.5708</pose>
+
+      <!-- Coque -->
+      <link name="hull_link">
+        <visual name="hull_visual">
+          <geometry>
+            <box>
+              <size>1.2 0.6 0.25</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.6 0.0 1</ambient>
+            <diffuse>1.0 0.8 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="hull_collision">
+          <geometry>
+            <box>
+              <size>1.2 0.6 0.25</size>
+            </box>
+          </geometry>
+        </collision>
+        <inertial>
+          <mass>10.0</mass>
+          <inertia>
+            <ixx>1.0</ixx><iyy>1.0</iyy><izz>1.0</izz>
+          </inertia>
+        </inertial>
+      </link>
+
+      <!-- Camera RGB frontale -->
+      <link name="camera_link">
+        <pose>0.6 0 0.25 0 0 0</pose>
+        <visual name="camera_visual">
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.2 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="camera_sensor" type="camera">
+          <camera>
+            <horizontal_fov>1.57</horizontal_fov>
+             <image>
+              <width>640</width>
+              <height>480</height>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>100.0</far>
+            </clip>
+          </camera>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <topic>/camera/image_raw</topic>
+        </sensor>
+      </link>
+
+      <!-- Propulseur gauche -->
+      <link name="left_propeller_link">
+        <visual name="left_propeller_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+        <collision name="left_propeller_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.1</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+
+      <!-- Propulseur droit -->
+      <link name="right_propeller_link">
+        <visual name="right_propeller_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+        <collision name="right_propeller_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.1</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+
+      <!-- Joints fixes -->
+      <joint name="hull_to_camera" type="fixed">
+        <parent>hull_link</parent>
+        <child>camera_link</child>
+        <pose>0.6 0 0.25 0 0 0</pose>
+      </joint>
+
+      <!-- Joints des helices -->
+      <joint name="left_propeller_joint" type="revolute">
+        <parent>hull_link</parent>
+        <child>left_propeller_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+        </axis>
+      </joint>
+      <joint name="right_propeller_joint" type="revolute">
+        <parent>hull_link</parent>
+        <child>right_propeller_link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+        </axis>
+      </joint>
+    
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/usv/cmd_vel</topic>
+        <initial_linear>0 0 0</initial_linear>
+        <initial_angular>0 0 0</initial_angular>
+      </plugin>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>odom</odom_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+        <odom_topic>/odom</odom_topic>
+        <tf_topic>/tf</tf_topic>
+      </plugin>
+    
+      <link name="ultrasonic_array_link">
+        <pose>0.85 0 0.15 0 0 0</pose>
+        <inertial><mass>0.1</mass><inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz></inertia></inertial>
+        
+        <visual name="us_vis">
+          <geometry><box><size>0.04 0.44 0.03</size></box></geometry>
+          <material><ambient>0.1 0.8 0.9 1</ambient><diffuse>0.1 0.8 0.9 1</diffuse></material>
+        </visual>
+        <visual name="head_left">
+          <pose>0.03 0.18 0 0 1.5708 0.35</pose>
+          <geometry><cylinder><radius>0.022</radius><length>0.04</length></cylinder></geometry>
+          <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <visual name="head_center">
+          <pose>0.03 0 0 0 1.5708 0</pose>
+          <geometry><cylinder><radius>0.022</radius><length>0.04</length></cylinder></geometry>
+          <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <visual name="head_right">
+          <pose>0.03 -0.18 0 0 1.5708 -0.35</pose>
+          <geometry><cylinder><radius>0.022</radius><length>0.04</length></cylinder></geometry>
+          <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+        <!-- Ultrasons : yaw de montage +0.35 / 0 / -0.35 rad = mount_yaw_* du noeud ultrasonic_to_laserscan -->
+        <sensor name="ultrasonic_left" type="gpu_lidar">
+          <pose>0.05 0.15 0 0 0 0.35</pose>
+          <topic>/ultrasonic/left/scan</topic>
+          <update_rate>10</update_rate>
+          <lidar>
+            <scan><horizontal><samples>9</samples><resolution>1</resolution><min_angle>-0.17</min_angle><max_angle>0.17</max_angle></horizontal></scan>
+            <range><min>0.25</min><max>8.0</max><resolution>0.01</resolution></range>
+          </lidar>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+        </sensor>
+        <sensor name="ultrasonic_center" type="gpu_lidar">
+          <pose>0.05 0 0 0 0 0</pose>
+          <topic>/ultrasonic/center/scan</topic>
+          <update_rate>10</update_rate>
+          <lidar>
+            <scan><horizontal><samples>9</samples><resolution>1</resolution><min_angle>-0.17</min_angle><max_angle>0.17</max_angle></horizontal></scan>
+            <range><min>0.25</min><max>8.0</max><resolution>0.01</resolution></range>
+          </lidar>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+        </sensor>
+        <sensor name="ultrasonic_right" type="gpu_lidar">
+          <pose>0.05 -0.15 0 0 0 -0.35</pose>
+          <topic>/ultrasonic/right/scan</topic>
+          <update_rate>10</update_rate>
+          <lidar>
+            <scan><horizontal><samples>9</samples><resolution>1</resolution><min_angle>-0.17</min_angle><max_angle>0.17</max_angle></horizontal></scan>
+            <range><min>0.25</min><max>8.0</max><resolution>0.01</resolution></range>
+          </lidar>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+        </sensor>
+      </link>
+      <joint name="ultrasonic_array_joint" type="fixed">
+        <parent>hull_link</parent>
+        <child>ultrasonic_array_link</child>
+      </joint>
+
+    </model>
+  
+
+
+
+
+</world>
+</sdf>

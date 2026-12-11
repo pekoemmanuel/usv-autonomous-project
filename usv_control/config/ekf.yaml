@@ -1,0 +1,44 @@
+ekf_filter_node:
+  ros__parameters:
+    # Fréquence de fusion (Hz)
+    frequency: 30.0
+
+    # Mode 2D : adapté à un bateau de surface USV (pas de roulis/tangage dans l'estimation)
+    two_d_mode: true
+
+    # Arbre des repères
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # Publications
+    publish_tf: true                    # Publique la chaîne TF complète map -> odom -> base_link pour Nav2
+    publish_acceleration: false
+    print_diagnostics: true
+    print_parameters: true
+    debug: false
+
+    # Capteurs (topics fixés par odom_cov_fix pour covariances non nulles)
+    odom0: /mavros/local_position/odom_cov_fixed
+    imu0: /mavros/imu/data_cov_fixed
+
+    # Configuration odom0 : [x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az]
+    # Bateau de surface 2D : on utilise x, y, yaw, vx, vy, vyaw
+    odom0_config: [true, true, false, false, false, true, true, true, false, false, false, true, false, false, false]
+
+    # Configuration imu0 : on utilise roll, pitch, yaw (orientation) et ax, ay (accélération linéaire)
+    imu0_config: [false, false, false, true, true, true, false, false, false, false, false, false, true, true, false]
+
+    # Différenciation (false = les données sont déjà en position/vitesse absolues)
+    odom0_differential: false
+    imu0_differential: false
+
+    # QoS / timeouts
+    odom0_queue_size: 10
+    imu0_queue_size: 10
+    odom0_nodelay: false
+    imu0_nodelay: false
+    sensor_timeout: 0.1
+    transform_time_offset: 0.0
+    transform_timeout: 0.0

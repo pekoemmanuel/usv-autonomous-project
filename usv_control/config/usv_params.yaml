@@ -1,0 +1,12 @@
+usv_command_bridge:
+  ros__parameters:
+    max_linear_speed: 1.5        # m/s
+    max_angular_speed: 0.8       # rad/s
+    linear_accel_limit: 0.3      # m/s², montée en poussée douce (anti-cavitation)
+    linear_decel_limit: 0.5
+    angular_accel_limit: 0.5     # rad/s²
+    angular_decel_limit: 0.8
+    cmd_vel_timeout: 0.5         # s
+    publish_rate: 20.0           # Hz
+    guided_mode: "GUIDED"
+    require_armed: true

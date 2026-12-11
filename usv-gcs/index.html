@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <meta name="description" content="Station de contrôle au sol pour USV autonome ROS 2">
+  <title>USV GCS — ROS 2</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">⚓</div>
+      <div>
+        <h1>USV GCS</h1>
+        <p>Station de contrôle ROS 2</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="endpoint-label" for="rosbridge-url">ROS bridge</label>
+      <input id="rosbridge-url" class="endpoint-input" value="ws://localhost:9090" aria-label="Adresse WebSocket rosbridge">
+      <button id="connect-btn" class="btn btn-primary">Connecter</button>
+    </div>
+  </header>
+
+  <section class="telemetry-bar" aria-label="Télémétrie critique">
+    <div class="telemetry-card connection-card">
+      <span class="status-dot offline" id="connection-dot"></span>
+      <div><span class="eyebrow">WebSocket</span><strong id="connection-status">Déconnecté</strong></div>
+    </div>
+    <div class="telemetry-card"><span class="metric-icon">◆</span><div><span class="eyebrow">Pixhawk</span><strong id="flight-state">—</strong><small id="flight-mode">Mode inconnu</small></div></div>
+    <div class="telemetry-card"><span class="metric-icon battery-icon">▰</span><div><span class="eyebrow">Batterie</span><strong><span id="battery-percent">—</span> %</strong><small><span id="battery-voltage">—</span> V</small></div></div>
+    <div class="telemetry-card"><span class="metric-icon">◎</span><div><span class="eyebrow">Cap magnétique</span><strong><span id="heading">—</span>°</strong><small id="heading-cardinal">—</small></div></div>
+    <div class="telemetry-card"><span class="metric-icon">↝</span><div><span class="eyebrow">Vitesse sol</span><strong><span id="speed">—</span> m/s</strong><small>GPS / odométrie</small></div></div>
+  </section>
+
+  <!-- Caméra embarquée avant -->
+  <section class="camera-panel panel" aria-label="Caméra embarquée avant">
+    <div class="panel-heading">
+      <div><span class="eyebrow">Caméra Embarquée</span><h2>Vision Avant (Avant)</h2></div>
+      <span id="camera-status" class="camera-badge">Hors ligne</span>
+    </div>
+    <div class="camera-viewport">
+      <img id="camera-feed" src="" alt="Flux caméra avant" style="display:none;">
+      <div id="camera-placeholder" class="camera-placeholder">
+        <span>⚡</span>
+        <p>Flux caméra indisponible<br><small>Connectez le WebSocket ROS pour activer</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contrôle simulation virtuelle -->
+  <section class="sim-control panel" aria-label="Simulation virtuelle temps accéléré">
+    <div class="panel-heading">
+      <div><span class="eyebrow">Simulation virtuelle</span><h2>Temps accéléré</h2></div>
+      <span id="sim-status" class="sim-badge">Temps réel</span>
+    </div>
+    <div class="sim-controls">
+      <label style="font-size:11px;color:var(--muted);">Vitesse simulation :</label>
+      <select id="sim-speed" style="padding:6px 8px;border-radius:6px;background:#091a28;color:var(--text);border:1px solid var(--line);">
+        <option value="1">1× temps réel</option>
+        <option value="5">5×</option>
+        <option value="10">10×</option>
+        <option value="60">60× (1 min = 1 heure)</option>
+        <option value="360">360× (1 min = 6 heures)</option>
+      </select>
+      <button id="sim-speed-up" style="padding:6px 10px;border-radius:6px;background:var(--amber);color:#03141c;border:none;cursor:pointer;font-weight:800;font-size:12px;margin-left:6px;">+ Vitesse</button>
+      <button id="sim-activate" class="btn btn-primary" style="margin-left:10px;padding:8px 14px;font-size:12px;">Activer simulation</button>
+      <button id="sim-real-mode" style="padding:8px 14px;border-radius:6px;background:#091a28;color:var(--red);border:1px solid var(--red);cursor:pointer;font-size:12px;margin-left:8px;">Mode Temps Réel</button>
+      <div class="city-buttons" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="city-btn" data-city="douala" style="padding:6px 10px;font-size:11px;border-radius:6px;background:#091a28;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;">Douala</button>
+        <button class="city-btn" data-city="yaounde" style="padding:6px 10px;font-size:11px;border-radius:6px;background:#091a28;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;">Yaoundé</button>
+        <button class="city-btn" data-city="garoua" style="padding:6px 10px;font-size:11px;border-radius:6px;background:#091a28;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;">Garoua</button>
+        <button class="city-btn" data-city="maroua" style="padding:6px 10px;font-size:11px;border-radius:6px;background:#091a28;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;">Maroua</button>
+        <button class="city-btn" data-city="bamenda" style="padding:6px 10px;font-size:11px;border-radius:6px;background:#091a28;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;">Bamenda</button>
+        <button class="city-btn" data-city="buéa" style="padding:6px 10px;font-size:11px;border-radius:6px;background:#091a28;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;">Buéa</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="app-grid">
+    <section class="map-panel panel">
+      <div class="panel-heading">
+        <div><span class="eyebrow">Navigation</span><h2>Position en temps réel</h2></div>
+        <div class="map-actions"><button id="center-btn" class="btn btn-ghost">Recentrer</button><button id="follow-btn" class="btn btn-ghost active">Suivi ON</button><button id="clear-wp-btn" class="btn btn-ghost">Effacer WP (0)</button></div>
+      </div>
+      <div id="map" role="application" aria-label="Carte GPS du bateau"></div>
+      <div class="map-footer"><span><span class="legend-line"></span>Trajectoire</span><span id="gps-readout">GPS : en attente</span><span id="last-update">Dernière mise à jour : —</span></div>
+    </section>
+
+    <aside class="control-panel panel" aria-label="Pilotage manuel et sécurité">
+      <div class="panel-heading"><div><span class="eyebrow">Commande</span><h2>Pilotage manuel</h2></div><span class="manual-badge">MANUEL</span></div>
+      <div class="control-warning"><strong>Zone de sécurité</strong><span>Maintenir un bouton pour commander. Relâcher arrête le mouvement.</span></div>
+      <div class="joystick-wrap">
+        <div class="joystick" aria-label="Commandes directionnelles">
+          <button class="direction-btn up" data-linear="3" data-angular="0" aria-label="Avancer">▲<span>Avancer</span></button>
+          <button class="direction-btn left" data-linear="0" data-angular="0.8" aria-label="Gauche">◀<span>Gauche</span></button>
+          <div class="joystick-center">USV</div>
+          <button class="direction-btn right" data-linear="0" data-angular="-0.8" aria-label="Droite">▶<span>Droite</span></button>
+          <button class="direction-btn down" data-linear="-3" data-angular="0" aria-label="Reculer">▼<span>Reculer</span></button>
+        </div>
+      </div>
+      <div class="command-readout"><span>Commande actuelle</span><strong id="command-readout">ARRÊT</strong><small id="command-values">lin 0.00 m/s · ang 0.00 rad/s</small></div>
+      <button id="auto-mission-btn" class="emergency-btn" style="background: linear-gradient(135deg, #059669, #10b981); margin-bottom: 10px;">
+        <span class="emergency-symbol">▶</span>
+        <span><strong>LANCER MISSION AUTO</strong><small>Cliquer sur la carte puis démarrer</small></span>
+      </button>
+      <button id="manual-mode-btn" class="mode-manual-btn">
+        <span class="emergency-symbol">🎮</span>
+        <span><strong>MODE MANUEL (ACTIVER / RÉARMER)</strong><small>Repasser en GUIDED + réarmer</small></span>
+      </button>
+      <button id="recharge-batt-btn" class="recharge-batt-btn">
+        <span class="emergency-symbol">🔋</span>
+        <span><strong>RECHARGER BATTERIE (SIM)</strong><small>SIM_BATT_CAP_MAH → 100 %</small></span>
+      </button>
+      <button id="emergency-stop" class="emergency-btn"><span class="emergency-symbol">!</span><span><strong>ARRÊT D’URGENCE</strong><small>Zéro commande + mode HOLD</small></span></button>
+      <div class="bathymetry-readout">
+        <div class="bathymetry-item">
+          <span class="eyebrow">Sonar bathymétrique</span>
+          <strong id="sonar-depth">—</strong> m
+          <small id="mapped-points">0 points cartographiés</small>
+        </div>
+        <div class="bathymetry-item obstacle-item">
+          <span class="eyebrow">Obstacle avant (ultrasons)</span>
+          <strong id="obstacle-ahead">—</strong> m
+        </div>
+      </div>
+      <div class="service-note" id="service-status">Prêt — l’arrêt d’urgence appelle /mavros/set_mode</div>
+    </aside>
+  </main>
+
+  <footer class="footer"><span>USV GCS · ROS 2 Jazzy · Commandes limitées à 1,5 m/s et 0,8 rad/s</span><span id="ros-status">Aucun lien ROS actif</span></footer>
+
+  <script src="vendor/roslib.min.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
