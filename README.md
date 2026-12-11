@@ -391,7 +391,7 @@ ros2 launch usv_control usv_bringup.launch.py fcu_url:=/dev/ttyAMA0:921600
 
 ## 🎥 Technical Presentation (Video)
 
-> 🎬 *English video presentation coming soon (`presentation_technique_usv_en.mp4`).*
+https://github.com
 
 ## 📸 Screenshots
 
