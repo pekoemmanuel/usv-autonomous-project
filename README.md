@@ -210,7 +210,7 @@ https://github.com/user-attachments/assets/3c3b0ae7-a88c-4307-8429-38a59ce98b1e
 ### 1. Pilotage Manuel, Cartographie SLAM & Évitement d'Obstacles
 Validation du contrôle manuel depuis l'interface web **USV GCS**, construction de la carte d'occupation ROS 2 en temps réel et manœuvres d'évitement.
 
-COLLEZ_ICI_LE_LIEN_GITHUB_DE_USV_Simulation_Manuelle_GitHub.mp4
+https://github.com/user-attachments/assets/49b68cfd-9ec7-4839-88cb-90aedd84049c
 
 ### 2. Navigation Autonome par Waypoints & Suivi de Trajectoire
 Exécution d'une mission GPS autonome avec régulation de cap, suivi de waypoints sur carte interactive et télémétrie MAVLink temps réel.
@@ -416,7 +416,7 @@ https://github.com/user-attachments/assets/1890344e-8b05-4abf-a4c1-b8e73d4d3377
 
 #### 1. Manual Control, SLAM Mapping & Obstacle Avoidance
 
-COLLEZ_ICI_LE_LIEN_DE_USV_Simulation_Manuelle_GitHub.mp4
+https://github.com/user-attachments/assets/49b68cfd-9ec7-4839-88cb-90aedd84049c
 
 #### 2. Autonomous Waypoint Navigation & Path Tracking
 
