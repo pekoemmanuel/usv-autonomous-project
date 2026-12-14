@@ -215,7 +215,7 @@ https://github.com/user-attachments/assets/49b68cfd-9ec7-4839-88cb-90aedd84049c
 ### 2. Navigation Autonome par Waypoints & Suivi de Trajectoire
 Exécution d'une mission GPS autonome avec régulation de cap, suivi de waypoints sur carte interactive et télémétrie MAVLink temps réel.
 
-COLLEZ_ICI_LE_LIEN_GITHUB_DE_USV_Simulation_Automatique_GitHub.mp4
+https://github.com/user-attachments/assets/52a83734-1fb1-403e-b0be-2377c34c3e66
 
 
 ## 👤 Auteur
@@ -420,7 +420,7 @@ https://github.com/user-attachments/assets/49b68cfd-9ec7-4839-88cb-90aedd84049c
 
 #### 2. Autonomous Waypoint Navigation & Path Tracking
 
-COLLEZ_ICI_LE_LIEN_DE_USV_Simulation_Automatique_GitHub.mp4
+https://github.com/user-attachments/assets/52a83734-1fb1-403e-b0be-2377c34c3e66
 
 
 ## 👤 Author
