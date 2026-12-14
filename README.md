@@ -205,6 +205,19 @@ https://github.com/user-attachments/assets/3c3b0ae7-a88c-4307-8429-38a59ce98b1e
 |---|---|
 | ![Interface USV GCS](usv-gcs/docs/interface_gcs.png) | ![Simulation ArduPilot SITL](usv-gcs/docs/simulation_sitl.png) |
 
+## 🎥 Démonstrations en Simulation (ROS 2 Jazzy + Gazebo + USV GCS)
+
+### 1. Pilotage Manuel, Cartographie SLAM & Évitement d'Obstacles
+Validation du contrôle manuel depuis l'interface web **USV GCS**, construction de la carte d'occupation ROS 2 en temps réel et manœuvres d'évitement.
+
+COLLEZ_ICI_LE_LIEN_GITHUB_DE_USV_Simulation_Manuelle_GitHub.mp4
+
+### 2. Navigation Autonome par Waypoints & Suivi de Trajectoire
+Exécution d'une mission GPS autonome avec régulation de cap, suivi de waypoints sur carte interactive et télémétrie MAVLink temps réel.
+
+COLLEZ_ICI_LE_LIEN_GITHUB_DE_USV_Simulation_Automatique_GitHub.mp4
+
+
 ## 👤 Auteur
 
 **Emmanuel PEKO** — Ingénieur Spécialisé en Robotique
@@ -398,6 +411,17 @@ https://github.com/user-attachments/assets/1890344e-8b05-4abf-a4c1-b8e73d4d3377
 | Web ground station (USV GCS) | Waypoint mission (ArduPilot SITL) |
 |---|---|
 | ![USV GCS interface](usv-gcs/docs/interface_gcs.png) | ![ArduPilot SITL simulation](usv-gcs/docs/simulation_sitl.png) |
+
+### 🎥 Simulation Video Demonstrations
+
+#### 1. Manual Control, SLAM Mapping & Obstacle Avoidance
+
+COLLEZ_ICI_LE_LIEN_DE_USV_Simulation_Manuelle_GitHub.mp4
+
+#### 2. Autonomous Waypoint Navigation & Path Tracking
+
+COLLEZ_ICI_LE_LIEN_DE_USV_Simulation_Automatique_GitHub.mp4
+
 
 ## 👤 Author
 
