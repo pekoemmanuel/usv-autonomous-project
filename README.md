@@ -217,6 +217,8 @@ Exécution d'une mission GPS autonome avec régulation de cap, suivi de waypoint
 
 https://github.com/user-attachments/assets/52a83734-1fb1-403e-b0be-2377c34c3e66
 
+### 3. Simulation Longue Distance en Temps Accéléré (Kribi – Douala)
+Validation de traversées maritimes longue distance en temps virtuel accéléré (jusqu'à **×360**), avec enregistrement continu de la télémétrie et suivi de mission multi-waypoints.
 
 ## 👤 Auteur
 
@@ -422,6 +424,8 @@ https://github.com/user-attachments/assets/49b68cfd-9ec7-4839-88cb-90aedd84049c
 
 https://github.com/user-attachments/assets/52a83734-1fb1-403e-b0be-2377c34c3e66
 
+### 3. Long-Distance Time-Accelerated Simulation (Kribi – Douala)
+Validation of long-distance maritime crossings in accelerated virtual time (up to **360×**), featuring continuous telemetry logging and multi-waypoint mission tracking.
 
 ## 👤 Author
 
