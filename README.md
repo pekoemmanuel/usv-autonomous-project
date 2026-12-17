@@ -220,6 +220,8 @@ https://github.com/user-attachments/assets/52a83734-1fb1-403e-b0be-2377c34c3e66
 ### 3. Simulation Longue Distance en Temps Accéléré (Kribi – Douala)
 Validation de traversées maritimes longue distance en temps virtuel accéléré (jusqu'à **×360**), avec enregistrement continu de la télémétrie et suivi de mission multi-waypoints.
 
+https://github.com/user-attachments/assets/c7bbfbfb-2d81-48dd-a88e-cd19523a630f
+
 ## 👤 Auteur
 
 **Emmanuel PEKO** — Ingénieur Spécialisé en Robotique
@@ -426,6 +428,8 @@ https://github.com/user-attachments/assets/52a83734-1fb1-403e-b0be-2377c34c3e66
 
 ### 3. Long-Distance Time-Accelerated Simulation (Kribi – Douala)
 Validation of long-distance maritime crossings in accelerated virtual time (up to **360×**), featuring continuous telemetry logging and multi-waypoint mission tracking.
+
+https://github.com/user-attachments/assets/c7bbfbfb-2d81-48dd-a88e-cd19523a630f
 
 ## 👤 Author
 
